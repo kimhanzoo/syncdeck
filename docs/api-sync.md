@@ -30,7 +30,7 @@ Schema đầy đủ (input/output, required, additionalProperties) nằm tại [
 | `githubLogin` | Bắt đầu device flow; trả mã xác thực (đã copy clipboard + mở trình duyệt) |
 | `githubCopy` / `githubOpen` | Copy mã / mở lại trang xác thực |
 | `githubInstall` | Mở cửa sổ PowerShell cài GitHub CLI bằng winget |
-| `githubSetup` | Tạo repo private nếu chưa có rồi bắt đầu `push` |
+| `githubSetup` | Tạo repo private nếu chưa có rồi bắt đầu `push` (xem thêm: push/pull cũng tự tạo repo qua `sync_gui.py`) |
 | `restartApp` | Khởi động lại OpenCode Desktop (WMI tách tiến trình) |
 
 ### Tác vụ nền

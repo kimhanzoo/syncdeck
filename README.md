@@ -13,7 +13,7 @@ Tác giả: **kimhanzoo** (<https://github.com/kimhanzoo>) · Giấy phép **MIT
   - **Kéo về**: clone/pull repo GitHub → áp dụng cấu hình/skill/plugin/memory → gộp `opencode.db` an toàn WAL → nhắc khởi động lại OpenCode.
   - **Xuất ra USB / Nhập từ USB**: sao lưu/khôi phục **toàn bộ** config, `opencode.db` và từng dự án (kèm `.git`, data, thư viện) qua `trang_thai.json` — không cần git/Internet.
   - Nút **↻ Làm mới**, **⚙ Cài đặt**, thanh tiến độ `%` + nút **Dừng** cho mọi tác vụ nền.
-- **Kết nối GitHub ngay trong panel**: cài `gh` (winget), đăng nhập device flow (mã hiện + tự copy clipboard + tự mở trình duyệt), tạo repo private `my-opencode-config`. Không hardcode tài khoản; đổi repo trong Settings → **KHO GITHUB**.
+- **Kết nối GitHub ngay trong panel**: cài `gh` (winget), đăng nhập device flow (mã hiện + tự copy clipboard + tự mở trình duyệt), tạo repo private `my-opencode-config`. Nếu repo chưa có, chỉ cần bấm **Đẩy lên GitHub** hoặc **Kéo về** — plugin tự tạo repo private `<login>/my-opencode-config` (khi `gh` đã đăng nhập), hoặc bấm nút **Tạo repo & đẩy lên**. Không hardcode tài khoản; đổi repo trong Settings → **KHO GITHUB**.
 - **Tự động khi có thay đổi**: phát hiện config/memory/skill/plugin/`opencode.db`/dự án có thay đổi → đẩy GitHub và/hoặc xuất USB (chế độ tức thì có debounce ~10 giây, tối thiểu 5 phút giữa 2 lần đẩy; hoặc định kỳ 5/15/30/60 phút).
 - **Lịch sử chat**: đồng bộ `opencode.db` dạng sqlite backup (chunk 40 MiB + manifest sha256 khi lớn); gộp DB an toàn WAL, gộp project trùng worktree và bỏ archived khi mang sang máy mới.
 - **Dọn phiên rác**: xóa phiên tự động/test/Temp khỏi `opencode.db` (có backup `.ban-cu`) để nhẹ máy và repo.
@@ -56,7 +56,7 @@ Installer sẽ:
 Sau đó:
 1. Mở/khởi động lại OpenCode Desktop → bật plugin **SyncDeck** khi được hỏi.
 2. `Ctrl+Shift+Y` (hoặc nút **Sync** trên titlebar).
-3. Nếu chưa sẵn sàng, khung **KẾT NỐI GITHUB** dẫn từng bước: **Cài GitHub CLI** → **Đăng nhập GitHub** (device flow) → **Tạo repo & đẩy lên** (tạo private `<login>/my-opencode-config`).
+3. Nếu chưa sẵn sàng, khung **KẾT NỐI GITHUB** dẫn từng bước: **Cài GitHub CLI** → **Đăng nhập GitHub** (device flow). Sau khi đăng nhập, nếu chưa có repo: bấm **Tạo repo & đẩy lên** hoặc chỉ cần bấm **Đẩy lên GitHub** (plugin tự tạo repo private `<login>/my-opencode-config`). Nếu bấm **Kéo về** khi repo chưa có, plugin tạo repo trống và báo chưa có dữ liệu để kéo — hãy bấm **Đẩy lên GitHub** ở máy đầu tiên.
 
 Chi tiết cài đặt/migration: [installer/HUONG-DAN-CAI.md](installer/HUONG-DAN-CAI.md).
 
@@ -67,7 +67,7 @@ Chi tiết cài đặt/migration: [installer/HUONG-DAN-CAI.md](installer/HUONG-D
 | Vùng | Chức năng |
 |---|---|
 | Header | Tên repo/branch/commit gần nhất, số file chưa đẩy, trạng thái `ahead/behind`, badge USB |
-| Kết nối GitHub | Cài `gh`, đăng nhập device flow (mã tự copy + mở trình duyệt), kiểm tra lại, tạo repo & đẩy lần đầu |
+| Kết nối GitHub | Cài `gh`, đăng nhập device flow (mã tự copy + mở trình duyệt), kiểm tra lại, tạo repo & đẩy lần đầu (hoặc tự tạo khi Đẩy lên / Kéo về) |
 | 4 nút chính | **Đẩy lên GitHub** · **Kéo về** · **Xuất ra USB** · **Nhập từ USB** (sáng lên khi có USB); cạnh đó **↻** và **Cài đặt** |
 | Tiến độ | Thanh `%` + mô tả phase + nút **Dừng** (kill cả cây tiến trình Python/git, dọn `.sync.lock`) |
 | Dự án | Danh sách dự án từ `du_an.json`: branch, file chưa commit, trạng thái; nút đóng gói/mở |

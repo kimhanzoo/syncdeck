@@ -49,8 +49,8 @@ SyncDeck gồm 3 lớp chạy trên Windows:
 
 ### Pull về (`sync_gui.py --cli pull`)
 
-1. `ensure_repo`: chưa có → `git clone` repo_url; đã có → cập nhật origin nếu đổi.
-2. Xử lý rebase dở dang, reset thay đổi dở, `git pull --rebase origin main`; lỗi → `fetch` + `reset --hard origin/main`.
+1. `ensure_repo`: chưa có → `git clone` repo_url; nếu repo chưa tồn tại trên GitHub và `gh` đã đăng nhập → tự tạo repo private + init local; đã có → cập nhật origin nếu đổi.
+2. Xử lý rebase dở dang, reset thay đổi dở, `git pull --rebase origin main`; lỗi → `fetch` + `reset --hard origin/main`. Repo mới tạo còn trống → báo chưa có dữ liệu để kéo (không tự đẩy).
 3. `apply_config`: copy config/skills/agents/plugins/memory/`syncdeck-win` từ repo về `~/.config/opencode` (bỏ qua `settings.json`, `du_an.json`, `.sync.lock`, `__pycache__`).
 4. `restore_chat`: kiểm tra sha256 manifest, backup `.ban-cu`, gộp snapshot vào `opencode.db` bằng `chat_db.merge_chat_db` (WAL-safe).
 5. `_rewrite_home_paths`: đổi `C:\Users\<tên máy cũ>` → user hiện tại trong các file config văn bản.

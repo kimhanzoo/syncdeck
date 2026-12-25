@@ -1,6 +1,6 @@
 {
   "name": "syncdeck",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "SyncDeck — panel đồng bộ OpenCode Desktop (cấu hình, kỹ năng, bộ nhớ, lịch sử chat, dự án) qua GitHub và USB",

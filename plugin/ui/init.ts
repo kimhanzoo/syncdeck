@@ -376,7 +376,7 @@ export default plugin.defineWindow((ctx) => {
       }
     } else if (!a.repoExists) {
       body.push(
-        muted('Đã đăng nhập @' + (a.login || '?') + '. Chưa có repo ' + (a.repo || 'my-opencode-config') + ' — tạo repo private và đẩy dữ liệu lên lần đầu.', { size: 10, wrap: true }),
+        muted('Đã đăng nhập @' + (a.login || '?') + '. Chưa có repo ' + (a.repo || 'my-opencode-config') + ' — bấm tạo repo private & đẩy lên, hoặc chỉ cần bấm Đẩy lên GitHub / Kéo về (plugin tự tạo repo nếu chưa có).', { size: 10, wrap: true }),
       )
       body.push(
         ui.row({ gap: 6, align: 'center', shrink: false }, kids(
@@ -539,7 +539,8 @@ export default plugin.defineWindow((ctx) => {
 
   function build(view: any) {
     const status = statusBadge()
-    const notReady = !!st.auth && !st.auth.ready
+    const canSync = !!st.auth && st.auth.installed && st.auth.loggedIn
+    const notReady = !canSync
     const usbReady = st.usbDrives.length > 0
     const usbSel = st.usbSel || (st.usbDrives.find((d) => d.hasFolder) || st.usbDrives[0])?.letter || ''
 

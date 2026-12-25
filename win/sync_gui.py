@@ -80,8 +80,36 @@ def _origin():
         return ""
 
 
+def _repo_slug(url):
+    m = re.search(r"github\.com[/:]([^/]+)/([^/]+?)(?:\.git)?/?$", str(url).strip(), re.I)
+    return f"{m.group(1)}/{m.group(2)}" if m else ""
+
+
+def _gh_repo_exists(slug):
+    try:
+        r = subprocess.run(["gh", "repo", "view", slug, "--json", "nameWithOwner"],
+                           capture_output=True, text=True, timeout=20,
+                           encoding="utf-8", errors="replace")
+        return r.returncode == 0
+    except Exception:
+        return False
+
+
+def _remote_main_state():
+    """True: co nhanh main; False: repo trong/chua co main; None: khong kiem tra duoc (mang/quyen)."""
+    try:
+        r = subprocess.run(["git", "-C", str(REPO), "ls-remote", "--heads", "origin", "main"],
+                           capture_output=True, text=True, timeout=30,
+                           encoding="utf-8", errors="replace")
+        if r.returncode != 0:
+            return None
+        return bool((r.stdout or "").strip())
+    except Exception:
+        return None
+
+
 def ensure_repo(log=print):
-    """May moi: repo chua co -> clone ve truoc khi pull/push.
+    """May moi: repo chua co -> clone; neu GitHub chua co repo -> tu tao private (khi gh da dang nhap).
 
     Repo lay tu repo_url() (settings.json hoac tai khoan gh dang nhap), khong cung
     mot tai khoan cho moi nguoi dung. Neu da clone ma doi repo_url thi cap nhat origin.
@@ -103,10 +131,29 @@ def ensure_repo(log=print):
     REPO.parent.mkdir(parents=True, exist_ok=True)
     log(f"Chua co repo local -> clone {url}")
     r = run(["git", "clone", url, str(REPO)], log=log)
-    if r.returncode != 0:
-        log("Clone loi - chay 'gh auth login' roi thu lai.")
+    if r.returncode == 0:
+        log("Da clone repo ve may.")
+        return True
+
+    # Clone loi: neu GitHub chua co repo va gh da dang nhap -> tao repo private + init local
+    slug = _repo_slug(url)
+    if not slug or not shutil.which("gh"):
+        log("Clone loi - chay 'gh auth login' (va cai GitHub CLI) roi thu lai.")
         return False
-    log("Da clone repo ve may.")
+    if _gh_repo_exists(slug):
+        log(f"Repo {slug} da ton tai tren GitHub nhung clone loi - kiem tra mang/quyen roi thu lai.")
+        return False
+    log(f"Repo {slug} chua co tren GitHub -> tao repo private...")
+    cr = run(["gh", "repo", "create", slug, "--private", "--description", "SyncDeck - config + chat + projects"], log=log)
+    if cr.returncode != 0:
+        log("Tao repo GitHub that bai - kiem tra 'gh auth status' / mang.")
+        return False
+    REPO.mkdir(parents=True, exist_ok=True)
+    if run(["git", "init", "-b", "main"], cwd=REPO, log=log).returncode != 0:
+        run(["git", "init"], cwd=REPO, log=log)
+        run(["git", "checkout", "-b", "main"], cwd=REPO, log=log)
+    run(["git", "remote", "add", "origin", url], cwd=REPO, log=log)
+    log(f"Da tao repo private {slug} va khoi tao repo local.")
     return True
 
 
@@ -221,16 +268,21 @@ def _changed(log):
 def git_push(log):
     # Tach push: config/projects truoc, lich su chat (sessions) sau.
     # Pack qua lon de gay HTTP 408 tren duong truyen cham.
-    ensure_repo(log) if False else None
-    ensure_repo(log) if False else None
     if not ensure_repo(log):
         log("Khong the chuan bi repo -> dung push.")
         return
-    run(["git", "pull", "--rebase", "origin", "main"], cwd=REPO, log=log)
-    # Repo moi tao (empty) chua co commit/branch -> tao nhanh main truoc khi commit
-    if subprocess.run(["git", "-C", str(REPO), "rev-parse", "--verify", "HEAD"],
-                      capture_output=True).returncode != 0:
-        run(["git", "-C", str(REPO), "checkout", "-b", "main"], log=log)
+    has_head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--verify", "HEAD"],
+                              capture_output=True).returncode == 0
+    remote = _remote_main_state()
+    if not has_head:
+        # Repo moi tao (empty) chua co commit/branch -> tao nhanh main truoc khi commit
+        run(["git", "checkout", "-b", "main"], cwd=REPO, log=log)
+    elif remote is True:
+        run(["git", "pull", "--rebase", "origin", "main"], cwd=REPO, log=log)
+    elif remote is False:
+        log("Repo GitHub con trong (chua co nhanh main) -> bo qua pull, day lan dau.")
+    else:
+        run(["git", "pull", "--rebase", "origin", "main"], cwd=REPO, log=log)
     run(["git", "add", "-A"], cwd=REPO, log=log)
     run(["git", "reset", "-q", "--", "data/sessions"], cwd=REPO, log=log)
     if _changed(log):
@@ -397,6 +449,12 @@ def git_pull_only(log):
     print("PHASE Kiem tra repo local (clone neu chua co - co the lau)", flush=True)
     if not ensure_repo(log):
         print("PHASE Khong co repo -> dung keo ve.", flush=True)
+        print("PROG 4 4", flush=True)
+        return
+    remote = _remote_main_state()
+    if remote is False:
+        log("Repo GitHub con trong (chua co du lieu dong bo).")
+        log("Neu day la may dau tien: bam 'Day len GitHub' de tao du lieu dong bo lan dau.")
         print("PROG 4 4", flush=True)
         return
     print("PROG 1 4", flush=True)

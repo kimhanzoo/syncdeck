@@ -25,7 +25,7 @@ Script sẽ:
 1. Mở/khởi động lại OpenCode Desktop, bật plugin **SyncDeck** khi được hỏi.
 2. `Ctrl+Shift+Y` (hoặc nút **Sync** trên titlebar) để mở panel.
 3. Nếu chưa có `gh` → bấm **Cài GitHub CLI**; chưa đăng nhập → bấm **Đăng nhập GitHub** (device flow, mã hiện và tự copy);
-   chưa có repo → bấm **Tạo repo & đẩy lên** (tạo repo private `<tài khoản>/my-opencode-config`).
+   chưa có repo → bấm **Tạo repo & đẩy lên** (tạo repo private `<tài khoản>/my-opencode-config`), hoặc chỉ cần bấm **Đẩy lên GitHub** — plugin tự tạo repo private nếu chưa có.
 4. Các lần sau dùng 4 nút: **Đẩy lên GitHub**, **Kéo về**, **Xuất ra USB**, **Nhập từ USB**.
 
 ## 4. Tùy chỉnh

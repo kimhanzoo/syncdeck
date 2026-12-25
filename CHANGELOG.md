@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.1] - 2026-12-25
+
+### Cải thiện
+
+- **Tự tạo repo GitHub private khi chưa có:** bấm **Đẩy lên GitHub** (hoặc **Kéo về**) sau khi đăng nhập `gh` — plugin tự chạy `gh repo create <login>/my-opencode-config --private` và khởi tạo repo local, không bắt buộc bấm nút thiết lập trước.
+- **Kéo về trên repo trống:** báo rõ chưa có dữ liệu đồng bộ và hướng dẫn bấm **Đẩy lên GitHub** ở máy đầu tiên (không tạo commit rỗng/lỗi).
+- **Đẩy lần đầu:** bỏ `git pull` thừa trên repo GitHub mới tạo (chưa có nhánh `main`).
+- Dọn code chết legacy (`ensure_repo(...) if False`) trong `sync_gui.py`.
+- Bổ sung kiểm tra `repo_url` dạng `https://github.com/<owner>/<repo>.git` hoặc SSH trước khi tự tạo repo.
+
 ## [1.0.0] - 2026-12-25
 
 Bản phát hành công khai đầu tiên của **SyncDeck** (đổi tên từ bản thử nghiệm nội bộ `opencode-synced-panel`).
