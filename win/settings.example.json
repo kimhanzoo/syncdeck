@@ -1,0 +1,18 @@
+{
+  "auto_pull_startup": true,
+  "auto_push_startup": false,
+  "auto_interval_min": 0,
+  "sync_sessions": true,
+  "sync_projects_registry": true,
+  "sync_transcripts": true,
+  "transport": "both",
+  "exportMode": "all",
+  "heavyMode": "usb",
+  "autoCheckUpdate": true,
+  "groupBy": "kind",
+  "repo_url": "",
+  "pushCode": true,
+  "pushData": false,
+  "autoPushUsb": false,
+  "autoPushMode": "interval"
+}

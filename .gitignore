@@ -1,0 +1,17 @@
+# Bỏ qua dữ liệu cá nhân / build
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.sync.lock
+.usb.lock
+.vendored-version
+.backups/
+.tmp-update/
+# Dữ liệu máy thật (chỉ giữ file *.example.json)
+win/settings.json
+win/du_an.json
+plugin/settings.json
+plugin/du_an.json

@@ -1,0 +1,7 @@
+id = "syncdeck"
+name = "SyncDeck"
+version = "1.0.0"
+contract = "1.22"
+entry = "ui/init.ts"
+description = "SyncDeck — bảng đồng bộ OpenCode: cấu hình, kỹ năng, bộ nhớ, lịch sử chat, dự án và dữ liệu qua GitHub / USB. Tác giả: kimhanzoo."
+capabilities = ["server-rpc"]

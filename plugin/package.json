@@ -1,0 +1,36 @@
+{
+  "name": "syncdeck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SyncDeck — panel đồng bộ OpenCode Desktop (cấu hình, kỹ năng, bộ nhớ, lịch sử chat, dự án) qua GitHub và USB",
+  "license": "MIT",
+  "author": "kimhanzoo (https://github.com/kimhanzoo)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kimhanzoo/syncdeck.git"
+  },
+  "homepage": "https://github.com/kimhanzoo/syncdeck#readme",
+  "keywords": [
+    "opencode",
+    "plugin",
+    "sync",
+    "github",
+    "usb",
+    "windows",
+    "psychoscript"
+  ],
+  "scripts": {
+    "build": "esbuild index.ts ui/init.ts ui/settings.ts ui/theme.ts ui/widgets.ts src/rpc.ts src/python.ts src/sessions/index.ts src/sessions/sqlite.ts src/transport/index.ts src/update/index.ts src/update/migrate.ts --outdir=dist --format=esm --platform=browser --log-level=warning",
+    "dev": "esbuild index.ts ui/init.ts ui/settings.ts ui/theme.ts ui/widgets.ts src/rpc.ts src/python.ts src/sessions/index.ts src/sessions/sqlite.ts src/transport/index.ts src/update/index.ts src/update/migrate.ts --outdir=dist --format=esm --platform=browser --log-level=warning --watch"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.4.3"
+  },
+  "devDependencies": {
+    "solid-js": "^1.9.17",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7",
+    "vite-plugin-solid": "^2.11.10"
+  }
+}
